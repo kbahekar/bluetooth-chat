@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlueLink — Bluetooth Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">BlueLink</span>
+      </div>
+      <div class="status-pill" id="statusPill" data-state="idle">
+        <span class="status-dot"></span>
+        <span id="statusText">Ready to connect</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="hero">
+        <h1 class="logo">BlueLink</h1>
+        <p class="tagline">Talk to nearby Bluetooth devices over BLE UART.</p>
+        <div class="cta-row">
+          <button type="button" class="btn primary" id="connectBtn">
+            Connect device
+          </button>
+          <button type="button" class="btn ghost" id="disconnectBtn" hidden>
+            Disconnect
+          </button>
+        </div>
+        <p class="hint" id="compatHint"></p>
+      </section>
+
+      <section class="chat" id="chatPanel" hidden>
+        <div class="chat-meta">
+          <div>
+            <p class="device-label">Connected</p>
+            <h2 class="device-name" id="deviceName">—</h2>
+          </div>
+          <button type="button" class="btn ghost compact" id="disconnectBtnChat">
+            Disconnect
+          </button>
+        </div>
+
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
+
+        <form class="composer" id="composer">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Type a message…"
+            autocomplete="off"
+            maxlength="512"
+            disabled
+          />
+          <button type="submit" class="btn primary compact" id="sendBtn" disabled>
+            Send
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Uses Web Bluetooth · Nordic UART Service · Chrome / Edge on
+        <code>localhost</code> or HTTPS
+      </p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
